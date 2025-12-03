@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mosami Graphics</title>
+  <style>
+    :root {
+      --verde: #88A43C;
+      --lila: #E7E0EF;
+      --lima: #E6EDBB;
+      --morado: #261C47;
+    }
+
+    /* LLAMADO A TIPOGRAFIA */
+    @font-face {
+      font-family: 'Orelega One';
+      src: url('fonts/orelega-one.woff2') format('woff2'),
+           url('fonts/orelega-one.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inika';
+      src: url('fonts/inika-regular.woff2') format('woff2'),
+           url('fonts/inika-regular.woff') format('woff');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Inika';
+      src: url('fonts/inika-bold.woff2') format('woff2'),
+           url('fonts/inika-bold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+    }
+/* INICIO BANNER */
+    body {
+      background-color: var(--verde);
+      margin: 0;
+      font-family: 'Inika', serif;
+    }
+
+    .seccion {
+      margin-bottom: 40px;
+      width: 90%;
+      margin: 0 auto;
+    }
+
+    .titulo {
+      font-family: 'Orelega One';
+      font-weight: 400;
+      font-size: 40px;
+      position: absolute;
+      text-align: center;
+      color: #000000;
+      margin: 0;
+    }
+    .botones {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+}
+    .boton {
+  background-color: var(--lila);
+  color: #000;
+  font-family: 'Inika';
+  font-weight: 100;
+  font-size: 10px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+    .boton:hover {
+  background-color: var(--morado);
+  color: #fff;
+}
+/* GALERIA CARRUCEL */
+.carrusel {
+  margin: 100px auto;
+  width: 90%;
+  background: var(--lima); 
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.carrusel-contenedor {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.carrusel-item {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  opacity: 0.6;
+  transition: all 0.5s ease;
+  border-radius: 10px;
+}
+
+.carrusel-item.centro {
+  width: 240px;
+  height: 240px;
+  opacity: 1;
+}
+
+/* SECCION SOBRE MI */
+.sobre-mi {
+  width: 90%;              
+  margin: 100px auto;      
+  display: flex;
+  background: var(--lila); 
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: -40px;
+}
+.sobre-mi-foto {
+  flex: 1;                 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--lila); 
+}
+.sobre-mi-foto img {
+  width: 80%;
+  height: auto;
+  max-width: 300px;
+  border-radius: 100px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.sobre-mi-texto {
+  flex: 2;                 
+  padding: 40px;
+  color: var(--morado);
+  font-family: 'Inika', serif;
+}
+.sobre-mi-texto h2 {
+  font-family: 'Orelega One';
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+.sobre-mi-texto p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* SECCION HABILIDADES TECNICAS */
+.habilidades {
+  width: 90%;              
+  margin: 100px auto;
+  background: var(--lima);
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 20px;
+  flex-wrap: wrap;   
+  margin-top: -70px;       
+}
+.habilidad {
+  width: 100px;
+  text-align: center;
+  position: relative;
+}
+.habilidad img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  cursor: pointer;
+}
+.habilidad .info {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  margin-top: 10px;
+  padding: 0 20px;       
+  width: 220px;          
+  text-align: left;
+}
+.habilidad:hover .info {
+  max-height: 400px;     
+  padding: 15px 20px; 
+}
+.habilidad h3 {
+  font-family: 'Orelega One';
+  font-size: 1rem;
+  margin: 10px 0;
+  color: var(--morado);
+}
+.habilidad ul {
+  font-size: 0.9rem;
+  text-align: left;
+  padding-left: 15px;
+  margin: 0;
+}
+
+/* SECCION PROYECTOS */
+.proyectos {
+  width: 90%;
+  margin-left: 50px;
+  margin-top: -50px;
+  margin-bottom: 50px;
+  border-radius: 20px;
+  padding: 20px;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  
+}
+.proyectos-botones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 100%;
+}
+.btn-proyecto {
+  background: var(--morado);
+  color: var(--lila);
+  border: none;
+  padding: 15px 30px;
+  border-radius: 8px;
+  font-family: 'Orelega One';
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 300px;
+  height: 150px;
+  text-align: center;
+}
+.btn-proyecto:hover {
+  transform: scale(1.05);
+}
+.btn-proyecto.activo {
+  background: var(--lima);
+  color: var(--morado);
+}
+.proyectos-contenido {
+  display: none; 
+  flex-direction: row;
+  gap: 20px;
+  margin-top: 40px;
+  height: 100%;
+}
+.proyectos-col {
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+}
+.botones-col {
+  flex: 1; /* 1/5 */
+  background: var(--morado);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.descripcion-col {
+  flex: 2; /* 2/5 */
+  background: var(--lima);
+  overflow-y: auto;
+}
+.descripcion-col h2 {
+  font-family: 'Orelega One';
+  color: var(--morado);
+  margin-bottom: 15px;
+}
+.descripcion-col p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.galeria-col {
+  flex: 2;
+  background: var(--lila);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 645px;       
+  overflow-y: auto;    
+}
+.galeria-col h3 {
+  font-family: 'Orelega One';
+  color: var(--morado);
+  margin-bottom: 10px;
+}
+.galeria-col p {
+  text-align: justify;
+  margin-bottom: 20px;
+}
+.galeria-grid {
+  display: flex;
+  justify-content: space-around;
+  gap: 10px;
+  width: 100%;
+}
+.galeria-grid img {
+  width: 30%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+.galeria-controles {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+.galeria-controles button {
+  background: var(--morado);
+  color: var(--lila);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.5rem;
+  transition: background 0.3s ease;
+}
+.galeria-controles button:hover {
+  background: var(--lima);
+  color: var(--morado);
+}
+/* SECCION CONTACTO */
+.contacto {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 300px;
+  background: none; 
+  padding: 20px;
+}
+.contacto-izquierda,
+.contacto-centro,
+.contacto-derecha {
+  flex: 1;
+  display: flex;
+  flex-direction: column;   
+  justify-content: center;
+  align-items: center;
+  gap: 20px;               
+}
+
+.logo-contacto {
+  max-height: 250px;
+  width: auto;
+}
+.btn-contacto {
+  background: var(--morado);   
+  color: var(--lila);        
+  text-decoration: none;
+  padding: 20px 40px;          
+  border-radius: 12px;
+  font-size: 1.2rem;           
+  font-weight: bold;
+  text-align: center;
+  width: 80%;                  
+  transition: all 0.3s ease;
+}
+.btn-contacto:hover {
+  background: var(--lila);
+  color: var(--morado);
+}
+img[src*="bccolab.jpg"],
+img[src*="tipo.png"] {
+  width: 200px; 
+  height: auto;   
+  border-radius: 12px; 
+}
+
+  </style>
+</head>
+<body>
+<!-- BANNER -->
+  <div class="seccion">
+    <div>
+      <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+        <img src="https://i.pinimg.com/1200x/be/38/b8/be38b88295282253781b58b82103ed44.jpg" 
+             alt="banner" style="width: 90%; opacity: 60%; margin-top: 20px; border-radius: 20px; display: block;">
+        <div class="titulo" style="color:#261C47; margin-left: 400px;">
+          <h1>Mosami Graphics</h1>
+          <p style="margin-top: -50px"> ༻- Khermoon -༺ </p>
+        </div>
+        <div class="titulo" style="color:#261C47; margin-left: 400px;">
+            <h1>Mosami Graphics</h1>
+            <p style="margin-top: -50px"> ༻- Khermoon -༺ </p>
+            <div class="botones" >
+            <a href="#sobre-mi" class="boton">Sobre mí</a>
+            <a href="#proyectos" class="boton">Proyectos</a>
+            <a href="#contacto" class="boton">Contacto</a>
+        </div>
+        
+        </div>
+    
+        <img src="iconos/yo.png" alt="IMG1" 
+             style="position:absolute; left:40px; max-width:50%; height:auto; margin-top: 60px; margin-left: -180px">
+      </div>
+    </div>
+  </div>
+<!-- GALERIA CARRUCEL -->
+<div class="carrusel">
+  <button class="btn-carrusel" id="prev">&#10094;</button>
+  <div class="carrusel-contenedor"></div>
+  <button class="btn-carrusel" id="next">&#10095;</button>
+</div>
+<!-- SECCIÓN SOBRE MÍ -->
+<div class="sobre-mi">
+  <div class="sobre-mi-foto">
+    <img src="iconos/Yoyo.jpg" alt="Foto de Khermoon">
+  </div>
+  <div class="sobre-mi-texto">
+    <h2>¡Hola! Soy Khermoon</h2>
+    <p>
+      Mosami Graphics nació a partir de la idea de mantener un recuerdo: mi mascota, Momo.  
+      A través del diseño y la materialidad busco transmitir una narrativa visual que cuente más que palabras,  
+      capaz de resaltar la importancia incluso de las cosas más pequeñas.  
+    </p>
+    <p>
+      Actualmente soy estudiante de Diseño Gráfico con especialidad en Multimedia en la Universidad de Artes, Ciencias y Comunicaciones (UNIACC).  
+      En mi trabajo destaco la visibilidad que le doy a la materialidad y a la comunicación visual,  
+      integrando procesos manuales y digitales con sensibilidad narrativa.  
+      Mi enfoque combina disciplina editorial, modularidad y experimentación gráfica,  
+      siempre con la intención de que cada proyecto sea auténtico y resonante.
+    </p>
+  </div>
+</div>
+<!-- SECCIÓN HABILIDADES TÉCNICAS -->
+<div class="habilidades">
+<!-- Illustrator -->
+  <div class="habilidad">
+    <img src="iconos/AI.png" alt="Illustrator">
+    <div class="info">
+      <h3>Illustrator</h3>
+      <ul>
+        <li>Ilustraciones</li>
+        <li>Logos</li>
+        <li>Stickers</li>
+        <li>Iconos</li>
+        <li>Afiches</li>
+        <li>Papelería</li>
+        <li>Infografías</li>
+        <li>Presentaciones</li>
+        <li>Documentos</li>
+        <li>Publicaciones RRSS</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Photoshop -->
+  <div class="habilidad">
+    <img src="iconos/PS.png" alt="Photoshop">
+    <div class="info">
+      <h3>Photoshop</h3>
+      <ul>
+        <li>Ilustraciones</li>
+        <li>Arte conceptual</li>
+        <li>Collages</li>
+        <li>Edición de fotos</li>
+        <li>GIFs animados</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- InDesign -->
+  <div class="habilidad">
+    <img src="iconos/ID.png" alt="InDesign">
+    <div class="info">
+      <h3>InDesign</h3>
+      <ul>
+        <li>Libros</li>
+        <li>Revistas</li>
+        <li>Ejemplares tipográficos</li>
+        <li>Documentos</li>
+        <li>Fanzines</li>
+        <li>PDF interactivo</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Premiere Pro -->
+  <div class="habilidad">
+    <img src="iconos/PR.png" alt="Premiere Pro">
+    <div class="info">
+      <h3>Premiere Pro</h3>
+      <ul>
+        <li>Edición de video</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- After Effects -->
+  <div class="habilidad">
+    <img src="iconos/AE.png" alt="After Effects">
+    <div class="info">
+      <h3>After Effects</h3>
+      <ul>
+        <li>Motion Graphics</li>
+        <li>Edición de video</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Procreate -->
+  <div class="habilidad">
+    <img src="iconos/Procreate.png" alt="Procreate">
+    <div class="info">
+      <h3>Procreate</h3>
+      <ul>
+        <li>Ilustración digital</li>
+        <li>Animación 2D</li>
+      </ul>
+    </div>
+  </div>
+
+<!-- Harmony -->
+  <div class="habilidad">
+    <img src="iconos/Harmony.png" alt="Harmony">
+    <div class="info">
+      <h3>Harmony</h3>
+      <ul>
+        <li>Animación 2D</li>
+        <li>Storyboard</li>
+        <li>Animatic</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- SECCIÓN PROYECTOS -->
+<div class="proyectos">
+  <div class="proyectos-botones">
+    <button class="btn-proyecto" data-seccion="editorial">Diseño Editorial</button>
+    <button class="btn-proyecto" data-seccion="grafico">Diseño Gráfico</button>
+    <button class="btn-proyecto" data-seccion="ilustracion">Ilustración</button>
+    <button class="btn-proyecto" data-seccion="fotografia">Fotografía</button>
+  </div>
+  <div class="proyectos-contenido">
+    <div class="proyectos-col botones-col">
+      <button class="btn-proyecto" data-seccion="editorial">Diseño Editorial</button>
+      <button class="btn-proyecto" data-seccion="grafico">Diseño Gráfico</button>
+      <button class="btn-proyecto" data-seccion="ilustracion">Ilustración</button>
+      <button class="btn-proyecto" data-seccion="fotografia">Fotografía</button>
+    </div>
+    <div class="proyectos-col descripcion-col">
+      <p id="proyecto-descripcion">
+        Aquí aparecerá la descripción de la categoría seleccionada.
+      </p>
+    </div>
+    <div class="proyectos-col galeria-col">
+  <h3 id="galeria-titulo"></h3>
+  <p id="galeria-descripcion"></p>
+  <div class="galeria-grid" id="galeria-grid"></div>
+  <div class="galeria-controles">
+    <button id="prev-proyecto">&#10094;</button>
+    <button id="next-proyecto">&#10095;</button>
+  </div>
+</div>
+  </div>
+</div>
+<div class="contacto">
+  <div class="contacto-izquierda">
+    <a href="https://www.instagram.com/mosami.cl/" target="_blank" class="btn-contacto">Instagram</a>
+    <a href="https://www.tiktok.com/@khermoon" target="_blank" class="btn-contacto">TikTok</a>
+  </div>
+  <div class="contacto-centro">
+    <img src="iconos/logo2.png" alt="Logo Khermoon" class="logo-contacto">
+  </div>
+  <div class="contacto-derecha">
+    <a href="https://www.behance.net/Khermoon" target="_blank" class="btn-contacto">Behance</a>
+    <a href="https://mail.google.com/mail/u/0/?to=khermoon.m@gmail.com&su=Consulta&fs=1&tf=cm" target="_blank" class="btn-contacto">Correo</a>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script>
+  const imagenes = [
+  "Ilustracion/digital y tradicional/oleo digital.jpg",
+  "Editorial/encuadernacion/imgE2.jpg",
+  "fotografia/proyecto aware/IMG_8807.jpg",
+  "grafico/museografia/tipo.png",
+  "grafico/rrss/palestina2.png",
+  "Editorial/encuadernacion/imgE.jpg",
+  "fotografia/matrimonio/img2.jpg",
+  "Ilustracion/digital y tradicional/caminatagatuna.jpg",
+  "fotografia/proyecto aware/IMG_8752 (1).jpg"
+];
+
+let indice = 0;
+const contenedor = document.querySelector(".carrusel-contenedor");
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+
+function renderCarrusel() {
+  contenedor.innerHTML = "";
+  for (let i = 0; i < 5; i++) {
+    const imgIndex = (indice + i) % imagenes.length;
+    const img = document.createElement("img");
+    img.src = imagenes[imgIndex];
+    img.classList.add("carrusel-item");
+    if (i === 2) {
+      img.classList.add("centro");
+    }
+    contenedor.appendChild(img);
+  }
+}
+
+prevBtn.addEventListener("click", () => {
+  indice = (indice - 1 + imagenes.length) % imagenes.length;
+  renderCarrusel();
+});
+
+nextBtn.addEventListener("click", () => {
+  indice = (indice + 1) % imagenes.length;
+  renderCarrusel();
+});
+
+renderCarrusel();
+  // Datos de proyectos
+const proyectosData = {
+  editorial: {
+    descripcion: "En el ámbito editorial, me destaco por mi capacidad de estructurar narrativas visuales a través de la materialidad y la organización modular. Trabajo con grillas, jerarquías tipográficas y sistemas de composición que me permiten dar coherencia y claridad a cada publicación. Para mí, el soporte físico, las texturas y los acabados no son solo elementos técnicos, sino parte esencial de la comunicación, capaces de aportar significado y reforzar la experiencia estética. También me caracteriza una fuerte orientación hacia la experimentación gráfica y la innovación material, integrando procesos manuales y digitales con sensibilidad narrativa. Mi enfoque combina disciplina técnica, exploración conceptual y atención al detalle, lo que me permite desarrollar proyectos editoriales que trascienden lo convencional y consolidan mi capacidad para articular estructura, estética y significado en cada propuesta",
+    proyectos: [
+      {
+        titulo: "Encuadernacion y materialidad",
+        descripcion: "Este proyecto se desarrolló en el marco del ramo Taller 4 Editorial, con el objetivo de explorar la encuadernación artesanal y la materialidad como recurso narrativo dentro del diseño editorial. La propuesta integró procesos manuales con criterios de orden y modularidad, generando piezas que no solo cumplen una función práctica, sino que también transmiten un valor simbólico y sensorial.",
+        imagenes: [
+          "Editorial/encuadernacion/imgE.jpg",
+          "Editorial/encuadernacion/imgE1.jpg",
+          "Editorial/encuadernacion/imgE2.jpg"
+        ]
+      },
+      {
+        titulo: "Espesimen Tipografico Carrucel",
+        descripcion:"Este proyecto se desarrolló en el marco del ramo Prototipado y Fabricación Digital, con el propósito de experimentar con la arquitectura del papel y los mecanismos de despliegue aplicados al diseño editorial. La propuesta consistió en la creación de un libro carrusel en formato popup, concebido como un especimen tipográfico de la fuente P22 Morris Gothic. El proceso incluyó el estudio de diferentes sistemas de plegado y estructuras móviles, integrando técnicas de prototipado digital con acabados manuales.",
+        imagenes: [
+          "Editorial/proyectos/img1.jpg",
+          "Editorial/proyectos/img2.jpeg",
+          "Editorial/proyectos/img3.jpeg"
+        ]
+      }
+    ]
+  },
+  grafico: {
+    descripcion: "En diseño gráfico me enfoco en la creación de propuestas visuales que integran identidad, comunicación y coherencia estética. Cada proyecto representa un espacio de exploración donde aplico principios de composición, color y tipografía para dar forma a soluciones gráficas que transmiten confianza y claridad. Mi interés está en generar piezas que no solo cumplan una función comunicativa, sino que también construyan un lenguaje visual sólido y reconocible. Esta sección reúne diferentes trabajos que reflejan mi capacidad de adaptar recursos gráficos a contextos variados, desde la identidad digital y el branding hasta la museografía y la exhibición. En todos ellos busco mantener un equilibrio entre técnica y narrativa, logrando propuestas que destacan por su unidad visual y por la intención de conectar con el público a través de un diseño consistente y significativo.",
+    proyectos: [
+      {
+        titulo: "Museografia Baldosas Cordova",
+        descripcion:"En esta propuesta de exhibición participé en el equipo de infografías, donde el eje principal fue la construcción de una gráfica clara y representativa. El color elegido como identidad visual fue el azul lapislázuli, asociado directamente a la marga y su carácter simbólico.",
+        imagenes: [
+          "grafico/museografia/bccolab.jpg",
+          "grafico/museografia/tipo.png",
+          
+        ]
+      },
+      {
+        titulo: "Rediseño Fundacion Palestina Belen 2000",
+        descripcion:"Este proyecto consistió en el diseño de una página web y la adaptación gráfica de redes sociales para la Fundación Palestina Belén 2000. El objetivo principal fue lograr una estética visual coherente y familiar entre las distintas plataformas digitales, reforzando la identidad institucional y generando confianza en su comunicación a través de redes sociales.",
+        imagenes: [
+          "grafico/rrss/palestina1.png",
+          "grafico/rrss/palestina2.png",
+          "grafico/rrss/palestina3.png"
+        ]
+      }
+    ]
+  },
+  ilustracion: {
+    descripcion: "En ilustración desarrollo mi capacidad para explorar distintos lenguajes visuales, desde la animación 2D y el diseño de personajes hasta la ilustración digital y tradicional. Me interesa cómo la forma, el color y la composición pueden convertirse en herramientas narrativas, capaces de transmitir emociones y construir atmósferas. Cada técnica me permite abordar la representación desde un ángulo distinto: la precisión realista en lo tradicional, la narrativa visual en lo digital, y la expresividad del movimiento en la animación. Mi enfoque se caracteriza por la versatilidad y la sensibilidad narrativa, integrando procesos manuales y digitales con un sentido claro de estructura y coherencia. Busco que cada ilustración, sin importar el medio, funcione como un espacio de comunicación visual donde se articulan técnica, creatividad y relato. Esta sección refleja mi interés por crear imágenes que no solo representen, sino que también dialoguen con el espectador, consolidando mi práctica como un ejercicio de exploración gráfica y narrativa.",
+    proyectos: [
+      {
+        titulo: "Narrativa visual",
+        descripcion:"Este proyecto consistió en el desarrollo de un póster narrativo inspirado en el libro Hansel y Gretel, donde el objetivo principal fue transmitir el trasfondo sombrío de la historia. Para llegar al resultado final se realizó un estudio previo sobre los elementos que se buscaban comunicar, definiendo un estilo de ilustración más oscuro y atmosférico que reforzara la tensión y el carácter simbólico del relato.",
+        imagenes: [
+          "Ilustracion/narrativa visual/Maqueta 1.png",
+          "ilustracion/narrativa visual/img1.png",
+          "ilustracion/narrativa visual/casas y props.png"
+        ]
+      },
+      {
+        titulo: "Ilustracion Digital y tradicional",
+        descripcion:"En la ilustración digital, busco crear historias a través de mis imágenes, explorando narrativas visuales que integran atmósferas, personajes y situaciones. Mi interés está en construir mundos que transmitan emociones y significados, utilizando el color, la composición y la experimentación gráfica como recursos para dar vida a relatos visuales. Esta dualidad entre lo tradicional y lo digital fortalece mi capacidad de adaptarme a distintos lenguajes y de articular técnica con narrativa.",
+        imagenes: [
+          "Ilustracion/digital y tradicional/caminatagatuna.jpg",
+          "Ilustracion/digital y tradicional/frogitap.jpg",
+          "Ilustracion/digital y tradicional/momoelgigante.jpg"
+        ]
+      }
+    ]
+  },
+  fotografia: {
+    descripcion: "La sección de fotografía reúne una serie de proyectos que exploran la relación entre técnica, narrativa y sensibilidad visual. Cada trabajo se concibe como un ejercicio de observación y contemplación, orientado a destacar aquello que suele pasar inadvertido y a otorgar un sentido editorial a la práctica fotográfica. La propuesta inicia con un proyecto de macrofotografía de hongos, donde se enfatiza la riqueza estética de elementos mínimos y efímeros de la naturaleza. Posteriormente, se desarrolla Aware, una reflexión visual que amplía el alcance hacia la conciencia ambiental y la belleza transitoria del entorno. La sección continúa con la documentación de un matrimonio, en la que se capturan los momentos más significativos de la ceremonia bajo un enfoque editorial, resaltando los colores vivos de la zona y la autenticidad de la experiencia. Finalmente, se presentan los proyectos personales sobre la luz, centrados en la manera en que la iluminación transforma texturas y atmósferas, sin intervención de tratamiento digital, preservando la pureza de la captura.",
+    proyectos: [
+      {
+        titulo: "Matrimonial",
+        descripcion: "Este trabajo correspondió a una invitación como fotógrafa para documentar una ceremonia de matrimonio. El enfoque se dirigió a capturar los momentos más significativos de la celebración, otorgándoles un carácter editorial que trascendiera la simple documentación. La narrativa visual buscó resaltar la espontaneidad y la emotividad de la jornada, integrando tanto detalles íntimos como escenas colectivas.",
+        imagenes: [
+          "fotografia/proyecto aware/IMG_2247.jpg",
+          "fotografia/proyecto aware/IMG_8752 (1).jpg",
+          "fotografia/proyecto aware/IMG_8807.jpg"
+        ]
+      },
+      {
+        titulo: "Fotolibro Aware",
+        descripcion:"Este proyecto surge como una extensión y evolución del trabajo de macrofotografía realizado previamente, ampliando su alcance hacia una reflexión más profunda sobre la relación entre el ser humano y la naturaleza. El término Aware, en japonés, alude a la sensación de belleza efímera que transmite el entorno natural; mientras que en inglés significa conciencia, evocando la necesidad de estar atentos a lo que nos rodea.",
+        imagenes: [
+          "fotografia/matrimonio/img1.jpg",
+          "fotografia/matrimonio/img2.jpg",
+          "fotografia/matrimonio/img3.jpg"
+        ]
+      }
+    ]
+  }
+};
+
+let currentSeccion = null;
+let currentProyecto = 0;
+
+const proyectosBotones = document.querySelector(".proyectos-botones");
+const proyectosContenido = document.querySelector(".proyectos-contenido");
+const titulo = document.getElementById("proyecto-titulo");
+const descripcion = document.getElementById("proyecto-descripcion");
+const galeriaTitulo = document.getElementById("galeria-titulo");
+const galeriaDescripcion = document.getElementById("galeria-descripcion");
+const galeriaGrid = document.getElementById("galeria-grid");
+
+function renderProyecto() {
+  if (!currentSeccion) return;
+  const data = proyectosData[currentSeccion];
+  const proyecto = data.proyectos[currentProyecto];
+  descripcion.textContent = data.descripcion;
+  galeriaTitulo.textContent = proyecto.titulo;
+  galeriaDescripcion.textContent = proyecto.descripcion;
+  galeriaGrid.innerHTML = "";
+  proyecto.imagenes.forEach(img => {
+    const image = document.createElement("img");
+    image.src = img;
+    galeriaGrid.appendChild(image);
+  });
+}
+document.querySelectorAll(".btn-proyecto").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentSeccion = btn.dataset.seccion;
+    currentProyecto = 0;
+
+    // Mostrar contenedor dinámico
+    proyectosBotones.style.display = "none";
+    proyectosContenido.style.display = "flex";
+
+    // Marcar botón activo en la columna izquierda
+    document.querySelectorAll(".botones-col .btn-proyecto").forEach(b => {
+      b.classList.remove("activo");
+      if (b.dataset.seccion === currentSeccion) {
+        b.classList.add("activo");
+      }
+    });
+
+    renderProyecto();
+  });
+});
+
+document.getElementById("prev-proyecto").addEventListener("click", () => {
+  if (!currentSeccion) return;
+  const data = proyectosData[currentSeccion];
+  currentProyecto = (currentProyecto - 1 + data.proyectos.length) % data.proyectos.length;
+  renderProyecto();
+});
+
+document.getElementById("next-proyecto").addEventListener("click", () => {
+  if (!currentSeccion) return;
+  const data = proyectosData[currentSeccion];
+  currentProyecto = (currentProyecto + 1) % data.proyectos.length;
+  renderProyecto();
+});
+</script>
+
+</body>
+</html>
